@@ -133,6 +133,11 @@ export type AgentTurnArgs = {
   onContextCollapse?: (result: ContextCollapseResult) => void | Promise<void>
   onContextStats?: (stats: import('./utils/token-estimator.js').ContextStats) => void
   contentReplacementState?: ContentReplacementState
+  /**
+   * Conversation id the turn belongs to. Passed through to the tool
+   * context so tools can scope per-conversation state.
+   */
+  sessionId?: string
   contextCollapseState?: ContextCollapseState
   signal?: AbortSignal
   plan?: PlanManager
